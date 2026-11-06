@@ -33,8 +33,8 @@ function AnalyzePatient() {
                         <h2>AI Analysis Result</h2>
 
                         <p>
-                            <strong>Diagnosis:</strong>{" "}
-                            {analysisResult.diagnosis}
+                            <strong>Possible Conditions:</strong>{" "}
+                            {analysisResult.possible_conditions?.join(", ")}
                         </p>
 
                         <p>

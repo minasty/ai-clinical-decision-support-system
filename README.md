@@ -1,195 +1,57 @@
-# 🏥 AI Clinical Decision Support System
+# AI Clinical Decision Support System
 
-## 🌐 Live Demo
-👉 https://ai-clinical-decision-support-system-beige.vercel.app/
+A React and Express application that uses Google Gemini to suggest possible conditions, classify risk, and provide recommendations and summaries. Intended for education and clinical decision support; it does not replace professional diagnosis or treatment.
 
----
+## Project structure
 
-## 📌 Overview
-A full-stack AI-powered clinical assistant that analyzes patient symptoms and provides **preliminary medical insights** using Google Gemini AI.
+- `frontend/src/pages/`: login, registration, dashboard, patient analysis, and history screens.
+- `frontend/src/components/`: forms, navigation, footer, history table, and protected routes.
+- `frontend/src/context/AuthContext.js`: authentication state and local token persistence.
+- `frontend/src/services/`: Axios client and authentication requests.
+- `backend/server.js`: Express entry point and authenticated patient endpoints.
+- `backend/routes/authRoutes.js` and `backend/controllers/authController.js`: registration and login.
+- `backend/middleware/authenticate.js`: JWT verification.
+- `backend/aiService.js`: Gemini integration and response validation.
+- `backend/db.js`: PostgreSQL connection pool.
+- `backend/schema.sql`: PostgreSQL tables for users and patient analyses.
+- `app-screenshots/`: application screenshots.
 
-⚠️ This system is for **educational and decision-support purposes only** and does not replace professional medical diagnosis.
+## Local setup
 
----
+Install dependencies with `npm install` in both `backend` and `frontend`.
 
-## 🧠 System Architecture
+Copy `backend/.env.example` to `backend/.env` if no configuration exists, then fill in `DATABASE_URL`, `GEMINI_API_KEY`, and `JWT_SECRET`. The active database is PostgreSQL; the old MySQL `DB_HOST` settings are unused. The current database client uses SSL, suitable for a hosted PostgreSQL service.
 
-Frontend → Backend → Database → AI Model
+Run `backend/schema.sql` against that database using your database provider's SQL editor or `psql` before registering users or saving analyses. Apply it to a new database; existing installations may need schema adjustments.
 
-- **Frontend:** React.js (deployed on Vercel cloud)
-- **Backend:** Node.js + Express (deployed on Render cloud)
-- **Database:** MySQL (deployed on Neon cloud)
-- **AI Engine:** Google Gemini API
-
----
-
-## ⚙️ Tech Stack
-
-- React.js
-- Node.js & Express
-- MySQL (Railway Cloud DB)
-- Google Gemini API
-- Axios
-- CORS / dotenv
-
----
-## ✨ Features
-
-- 🔍 AI-powered symptom analysis
-- ⚠️ Risk classification (Low, Medium, High)
-- 📊 Clinical-style response (Diagnosis, Recommendation, Summary)
-- 💾 Patient history storage (MySQL)
-- 🌐 Fully deployed full-stack system
-- 🧹 Clear/reset functionality
-- 📜 Patient history viewer
-
----
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the Repository
-
-```bash
-git clone https://github.com/minasty/ai-clinical-decision-support-system.git
-cd ai-clinical-decision-support-system
-```
-
----
-
-### 2️⃣ Backend Setup
-
-```bash
-cd backend
-npm install
-```
-
-#### 🔐 Environment Variables
-
-Create a `.env` file inside the `backend` folder:
+Set `frontend/.env` to:
 
 ```env
-GEMINI_API_KEY=your_api_key_here
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=clinical_db
-PORT=5000
+REACT_APP_API_URL=http://localhost:5000
 ```
 
----
+In separate terminals:
 
-### 3️⃣ Database Setup
-
-Run the following SQL commands:
-
-```sql
-CREATE DATABASE clinical_db;
-
-USE clinical_db;
-
-CREATE TABLE patients (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  age INT,
-  symptoms TEXT NOT NULL,
-  temperature FLOAT,
-  heart_rate INT,
-  diagnosis TEXT,
-  risk_level VARCHAR(10),
-  recommendation TEXT,
-  summary TEXT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
----
-
-### 4️⃣ Run the Backend
-
-```bash
-node server.js
-```
-
----
-
-### 5️⃣ Frontend Setup
-
-```bash
-cd ../frontend
-npm install
+```powershell
+cd backend
 npm start
 ```
 
----
-
-## 📸 Screenshots
-
-### 🔹 Patient Input Form
-
-![Form](app-screenshots/input_UI.jpg)
-
-### 🔹 AI Clinical Result
-
-![Result](app-screenshots/result_UI.jpg)
-
-### 🔹 Patient History
-
-![History](app-screenshots/patient_history_UI.jpg)
-
----
-
-## 📁 Project Structure
-
-```
-ai-clinical-decision-support-system/
-│
-├── backend/
-│   ├── server.js
-│   ├── db.js
-│   ├── aiService.js
-│   ├── package.json
-│
-├── frontend/
-│   ├── src/
-│   ├── App.js
-│   ├── package.json
-│
-├── README.md
-└── .gitignore
+```powershell
+cd frontend
+npm start
 ```
 
----
+Open http://localhost:3000. The API runs at http://localhost:5000. Restart the relevant server after changing environment variables.
 
-## ⚠️ Disclaimer
+## Verification
 
-This system is intended for **support purposes only**.
-It does **not replace professional medical diagnosis or treatment**.
+From `frontend`, run `npm run build` and `npm test -- --watchAll=false`.
 
----
+## Request flow
 
-## 👨‍💻 Author
+The frontend sends patient details with a JWT to `POST /analyze-patient`. Express calls Gemini, saves the patient details and analysis to PostgreSQL, and returns the result. `GET /patients` returns saved analyses, newest first. Registration and login use `/api/auth/register` and `/api/auth/login`.
 
-**Anastase Minani**
+## Author
 
-* Software Developer
-* AI & Embedded Systems Enthusiast
-
----
-
-## ⭐ Future Improvements
-
-* 📊 AI confidence scoring
-* 🔔 Critical patient alert system
-* 🧾 PDF medical report generation
-* ☁️ Cloud deployment (Docker, AWS, Render)
-
----
-
-## 📬 Contributing
-
-Contributions are welcome! Feel free to fork the repository and submit a pull request.
-
----
-
-## 📄 License
-
-This project is open-source and available under the MIT License.
-
+Anastase Minani

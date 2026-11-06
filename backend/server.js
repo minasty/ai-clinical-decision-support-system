@@ -71,7 +71,7 @@ app.post("/analyze-patient", authenticate, async (req, res) => {
                 data.oxygen_saturation,
                 data.pregnancy_status,
                 JSON.stringify(data.symptoms),
-                result.diagnosis,
+                result.possible_conditions.join(", "),
                 result.risk,
                 result.recommendation,
                 result.summary
@@ -99,7 +99,7 @@ app.post("/analyze-patient", authenticate, async (req, res) => {
 app.get('/patients', authenticate, async (req, res) => {
   try {
     const result = await pool.query(
-      "SELECT * FROM patients ORDER BY id DESC LIMIT 2"
+      "SELECT * FROM patients ORDER BY id DESC"
     );
 
    const formatted = result.rows.map(row => ({
@@ -126,7 +126,7 @@ app.get('/patients', authenticate, async (req, res) => {
 
     pregnancy_status: row.pregnancy_status,
 
-    symptoms: JSON.parse(row.symptoms),
+    symptoms: typeof row.symptoms === "string" ? JSON.parse(row.symptoms) : row.symptoms,
 
     diagnosis: row.diagnosis,
 

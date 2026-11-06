@@ -138,6 +138,14 @@ OUTPUT FORMAT:
     }
 
 
+    if (!Array.isArray(parsed.possible_conditions) ||
+        !parsed.possible_conditions.every(condition => typeof condition === "string") ||
+        !["Low", "Medium", "High", "Unknown"].includes(parsed.risk) ||
+        typeof parsed.recommendation !== "string" ||
+        typeof parsed.summary !== "string") {
+      throw new Error("Invalid AI response format");
+    }
+
     return parsed;
 
 

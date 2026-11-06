@@ -81,7 +81,7 @@ function PatientHistory() {
 
                             <th>Heart Rate</th>
 
-                            <th>Diagnosis</th>
+                            <th>Possible Conditions</th>
 
                             <th>Risk</th>
 
