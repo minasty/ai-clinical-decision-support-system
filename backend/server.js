@@ -7,11 +7,13 @@ const authenticate = require("./middleware/authenticate");
 const pool = require('./db');
 const { analyzePatient } = require('./aiService');
 const authRoutes = require("./routes/authRoutes");
+const { apiLimiter, authLimiter } = require("./middleware/rateLimiters");
 const app = express();
 
 app.use(cors());
+app.use(apiLimiter);
 app.use(bodyParser.json());
-app.use("/api/auth", authRoutes);
+app.use("/api/auth", authLimiter, authRoutes);
 
 const PORT = process.env.PORT || 5000;
 
