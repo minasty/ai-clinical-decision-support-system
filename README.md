@@ -4,6 +4,15 @@ A React and Express application that uses Google Gemini to suggest possible cond
 
 **Explore the live application:** [AI Clinical Decision Support System](https://ai-clinical-decision-support-system-beige.vercel.app)
 
+## Demo account
+
+Visitors can sign in with this shared demo account to explore the application:
+
+- **Email:** `demo@hospital.com`
+- **Password:** `Demo123!`
+
+Please use fictional data only. Do not enter real patient information. This account is intended for public demonstration; do not reuse its password for any other account or service.
+
 ## Deployment
 
 The application is deployed across these cloud platforms:
