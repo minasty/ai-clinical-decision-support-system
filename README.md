@@ -4,6 +4,14 @@ A React and Express application that uses Google Gemini to suggest possible cond
 
 **Explore the live application:** [AI Clinical Decision Support System](https://ai-clinical-decision-support-system-beige.vercel.app)
 
+## Deployment
+
+The application is deployed across these cloud platforms:
+
+- **Frontend:** [Vercel](https://vercel.com/) — [open the live application](https://ai-clinical-decision-support-system-beige.vercel.app)
+- **Backend:** [Render](https://render.com/)
+- **Database:** [Neon](https://neon.tech/) — managed PostgreSQL
+
 ## Project structure
 
 - `frontend/src/pages/`: login, registration, dashboard, patient analysis, and history screens.
