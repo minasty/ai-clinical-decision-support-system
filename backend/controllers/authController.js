@@ -1,5 +1,6 @@
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 const pool = require("../db");
 const { generateSecret, verifyCode, createOtpAuthUrl, encryptSecret, decryptSecret } = require("../utils/totp");
 
@@ -15,6 +16,16 @@ function verifyChallenge(token, purpose) {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     if (decoded.purpose !== purpose || !decoded.id) throw new Error("Invalid authentication challenge");
     return decoded;
+}
+
+function isDemoTotpCode(email, code) {
+    // Fixed-code acceptance is restricted to one opted-in local development account.
+    if (process.env.NODE_ENV !== "development" || process.env.DEMO_TOTP_ENABLED !== "true") return false;
+    if (!email || String(email).toLowerCase() !== String(process.env.DEMO_TOTP_EMAIL || "").toLowerCase()) return false;
+    const configuredCode = String(process.env.DEMO_TOTP_CODE || "");
+    const submittedCode = String(code || "");
+    if (!/^\d{6}$/.test(configuredCode) || !/^\d{6}$/.test(submittedCode)) return false;
+    return crypto.timingSafeEqual(Buffer.from(configuredCode), Buffer.from(submittedCode));
 }
 
 exports.register = async (req, res) => {
@@ -51,7 +62,7 @@ exports.login = async (req, res) => {
 
         if (user.totp_enabled && user.totp_secret) {
             const challengeToken = jwt.sign(
-                { id: user.id, purpose: "totp_login" },
+                { id: user.id, email: user.email, purpose: "totp_login" },
                 process.env.JWT_SECRET,
                 { expiresIn: "5m" }
             );
@@ -61,7 +72,7 @@ exports.login = async (req, res) => {
         // All accounts must enroll before a normal application access token is issued.
         const secret = generateSecret();
         const setupToken = jwt.sign(
-            { id: user.id, purpose: "totp_setup", secret },
+            { id: user.id, email: user.email, purpose: "totp_setup", secret },
             process.env.JWT_SECRET,
             { expiresIn: "10m" }
         );
@@ -95,7 +106,9 @@ exports.verifyTotp = async (req, res) => {
             return res.status(401).json({ message: "Invalid authentication code." });
         }
         const secret = decryptSecret(user.totp_secret);
-        if (!verifyCode(secret, code)) return res.status(401).json({ message: "Invalid authentication code." });
+        if (!verifyCode(secret, code) && !isDemoTotpCode(user.email, code)) {
+            return res.status(401).json({ message: "Invalid authentication code." });
+        }
         return res.json({ message: "Login successful", token: accessToken(user), user: publicUser(user) });
     } catch (error) {
         console.error("Authenticator verification failed:", error.message);
@@ -112,7 +125,7 @@ exports.confirmTotpSetup = async (req, res) => {
         } catch (_error) {
             return res.status(401).json({ message: "Setup session is invalid or expired. Please log in again." });
         }
-        if (!challenge.secret || !verifyCode(challenge.secret, code)) {
+        if (!challenge.secret || (!verifyCode(challenge.secret, code) && !isDemoTotpCode(challenge.email, code))) {
             return res.status(401).json({ message: "Invalid authentication code. Check the code and try again." });
         }
         const encryptedSecret = encryptSecret(challenge.secret);

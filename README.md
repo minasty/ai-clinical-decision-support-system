@@ -65,6 +65,12 @@ both checks succeed. Keep `TOTP_ENCRYPTION_KEY` backed up securely; changing it
 without re-encrypting the database will make existing authenticator secrets
 unreadable.
 
+For a local demo only, set `NODE_ENV=development`, `DEMO_TOTP_ENABLED=true`,
+`DEMO_TOTP_EMAIL` to the exact demo account email, and `DEMO_TOTP_CODE` to a
+six-digit code in `backend/.env`. That code is accepted for setup and sign-in
+only for that account. It is ignored unless the server is explicitly running
+in development mode, and the demo bypass is disabled in production.
+
 Set `frontend/.env` to:
 
 ```env
