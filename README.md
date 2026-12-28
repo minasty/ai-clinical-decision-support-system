@@ -10,6 +10,7 @@ Visitors can sign in with this shared demo account to explore the application:
 
 - **Email:** `demo@hospital.com`
 - **Password:** `Demo123!`
+- **Authenticator code:** `000000`
 
 Please use fictional data only. Do not enter real patient information. This account is intended for public demonstration; do not reuse its password for any other account or service.
 
