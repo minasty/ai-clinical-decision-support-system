@@ -172,3 +172,31 @@
     text-align: center;
 
 }
+
+.two-factor-instructions {
+    color: #555;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0 0 18px;
+}
+
+.totp-qr {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.totp-qr svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.two-factor-back {
+    display: block;
+    margin: 14px auto 0;
+    padding: 7px 10px;
+    border: 0;
+    color: #5563c1;
+    background: transparent;
+    cursor: pointer;
+}

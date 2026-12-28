@@ -24,6 +24,28 @@ Copy `backend/.env.example` to `backend/.env` if no configuration exists, then f
 
 Run `backend/schema.sql` against that database using your database provider's SQL editor or `psql` before registering users or saving analyses. Apply it to a new database; existing installations may need schema adjustments.
 
+Before starting the backend, set a strong `JWT_SECRET` and a separate 32-byte
+`TOTP_ENCRYPTION_KEY` in `backend/.env`. Generate the latter with:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+Apply the migration to an existing database (the schema file includes these
+columns for new databases):
+
+```powershell
+psql "$env:DATABASE_URL" -f backend/migrations/001_add_totp_to_users.sql
+```
+
+Two-factor authentication is required for every account. At the first login,
+the user scans the displayed QR code with Google Authenticator and enters its
+six-digit code to activate the account. Later logins require the password and
+a current six-digit code. The normal eight-hour access JWT is issued only after
+both checks succeed. Keep `TOTP_ENCRYPTION_KEY` backed up securely; changing it
+without re-encrypting the database will make existing authenticator secrets
+unreadable.
+
 Set `frontend/.env` to:
 
 ```env

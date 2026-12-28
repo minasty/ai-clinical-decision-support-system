@@ -32,6 +32,24 @@ export const login = async (credentials) => {
     }
 };
 
+export const verifyTotp = async (challengeToken, code) => {
+    try {
+        const response = await api.post("/api/auth/totp/verify", { challengeToken, code });
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { message: "Code verification failed." };
+    }
+};
+
+export const confirmTotpSetup = async (challengeToken, code) => {
+    try {
+        const response = await api.post("/api/auth/totp/confirm-setup", { challengeToken, code });
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { message: "Authenticator setup failed." };
+    }
+};
+
 /**
  * Logout user
  */
