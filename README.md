@@ -1,6 +1,25 @@
 # AI Clinical Decision Support System
 
-A React and Express application that uses Google Gemini to suggest possible conditions, classify risk, and provide recommendations and summaries. Intended for education and clinical decision support; it does not replace professional diagnosis or treatment.
+A React and Express application that uses Google Gemini to suggest possible conditions, classify risk, and provide recommendations and summaries. Intended for education and clinical decision support; it is not a substitute for professional medical advice, diagnosis, or treatment.
+
+**Explore the live application:** [AI Clinical Decision Support System](https://ai-clinical-decision-support-system-beige.vercel.app)
+
+## Demo account
+
+Visitors can sign in with this shared demo account to explore the application:
+
+- **Email:** `demo@hospital.com`
+- **Password:** `Demo123!`
+
+Please use fictional data only. Do not enter real patient information. This account is intended for public demonstration; do not reuse its password for any other account or service.
+
+## Deployment
+
+The application is deployed across these cloud platforms:
+
+- **Frontend:** [Vercel](https://vercel.com/) — [open the live application](https://ai-clinical-decision-support-system-beige.vercel.app)
+- **Backend:** [Render](https://render.com/)
+- **Database:** [Neon](https://neon.tech/) — managed PostgreSQL
 
 ## Project structure
 
@@ -20,9 +39,9 @@ A React and Express application that uses Google Gemini to suggest possible cond
 
 Install dependencies with `npm install` in both `backend` and `frontend`.
 
-Copy `backend/.env.example` to `backend/.env` if no configuration exists, then fill in `DATABASE_URL`, `GEMINI_API_KEY`, and `JWT_SECRET`. The active database is PostgreSQL; the old MySQL `DB_HOST` settings are unused. The current database client uses SSL, suitable for a hosted PostgreSQL service.
+Copy `backend/.env.example` to `backend/.env` if no configuration exists, then fill in `DATABASE_URL`, `GEMINI_API_KEY`, and `JWT_SECRET`. The active database is PostgreSQL; configure the environment variables for your deployment as well.
 
-Run `backend/schema.sql` against that database using your database provider's SQL editor or `psql` before registering users or saving analyses. Apply it to a new database; existing installations may need schema adjustments.
+Run `backend/schema.sql` against that database using your database provider's SQL editor or `psql` before registering users or saving analyses. Apply it to a new database; existing installations may need a migration instead.
 
 Before starting the backend, set a strong `JWT_SECRET` and a separate 32-byte
 `TOTP_ENCRYPTION_KEY` in `backend/.env`. Generate the latter with:
@@ -72,7 +91,7 @@ From `frontend`, run `npm run build` and `npm test -- --watchAll=false`.
 
 ## Request flow
 
-The frontend sends patient details with a JWT to `POST /analyze-patient`. Express calls Gemini, saves the patient details and analysis to PostgreSQL, and returns the result. `GET /patients` returns saved analyses, newest first. Registration and login use `/api/auth/register` and `/api/auth/login`.
+The frontend sends patient details with a JWT to `POST /analyze-patient`. Express calls Gemini, saves the patient details and analysis to PostgreSQL, and returns the result. `GET /patients` returns saved analyses for the authenticated user.
 
 ## Author
 
